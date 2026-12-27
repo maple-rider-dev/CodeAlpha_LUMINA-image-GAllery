@@ -1,0 +1,187 @@
+/* Full-screen viewer: bar, photo, caption. */
+.lightbox {
+  --bar: 4.25rem;
+  --caption: 5.5rem;
+  --side: 5.5rem;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr) var(--caption);
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox :focus-visible {
+  outline-color: var(--safelight-on-dark);
+}
+
+.lightbox__top,
+.lightbox__caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+
+.lightbox__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__actions {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: -0.75rem;
+}
+
+.lightbox .icon-button {
+  transition: background-color var(--fast);
+}
+
+.lightbox .icon-button:hover {
+  background: var(--dark-raised);
+}
+
+.lightbox .heart[aria-pressed="true"] .icon {
+  fill: var(--safelight-on-dark);
+  color: var(--safelight-on-dark);
+}
+
+.lightbox__stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding-inline: var(--side);
+  touch-action: pan-y pinch-zoom;
+}
+
+.lightbox__image {
+  /* The largest size that fits both ways while keeping the photo's proportions. */
+  width: min(100%, (100dvh - var(--bar) - var(--caption)) * var(--ratio, 1.5));
+  height: auto;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox__error {
+  color: var(--on-dark-muted);
+  pointer-events: none;
+}
+
+.lightbox__arrow {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: -1.625rem;
+}
+
+.lightbox__arrow--prev { left: 1.125rem; }
+.lightbox__arrow--next { right: 1.125rem; }
+
+.lightbox__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.2;
+  font-variation-settings: "opsz" 14;
+}
+
+.lightbox__caption p {
+  color: var(--on-dark-muted);
+}
+
+.lightbox__meta {
+  text-align: right;
+}
+
+.lightbox__meta a {
+  margin-left: 1rem;
+  color: var(--on-dark);
+}
+
+/* Phones: arrows move next to the caption, within reach of a thumb. */
+@media (max-width: 759px) {
+  .lightbox {
+    --bar: 3.75rem;
+    --caption: 9.5rem;
+    --side: 0rem;
+  }
+
+  .lightbox__caption {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding-top: 1rem;
+    padding-right: 8rem;
+  }
+
+  .lightbox__meta {
+    text-align: left;
+  }
+
+  .lightbox__arrow {
+    top: auto;
+    bottom: 4.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+  }
+
+  .lightbox__arrow--prev { left: auto; right: 3.75rem; }
+  .lightbox__arrow--next { right: 0.75rem; }
+}
+
+/* Phones held sideways: give the height to the photo. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .lightbox {
+    --bar: 3rem;
+    --caption: 3.25rem;
+    --side: 4.5rem;
+  }
+
+  .lightbox__caption {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0;
+    padding-right: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .lightbox__caption > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .lightbox__title {
+    font-size: 1.125rem;
+  }
+
+  .lightbox__arrow {
+    top: 50%;
+    bottom: auto;
+    margin-top: -1.375rem;
+  }
+
+  .lightbox__arrow--prev { left: 0.75rem; right: auto; }
+}

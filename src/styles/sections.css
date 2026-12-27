@@ -1,0 +1,236 @@
+/* Collections, about and footer. */
+.collections,
+.about {
+  padding-top: var(--space-section);
+  scroll-margin-top: calc(var(--header-height) - 2rem);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.section-head p {
+  color: var(--ink-muted);
+}
+
+.collections__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 3rem);
+}
+
+.collection {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+/* One large photo with two smaller ones stacked beside it. */
+.collection__covers {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / 2fr 1fr;
+  gap: 0.375rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.collection__covers img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 300ms;
+}
+
+.collection__covers img:first-child {
+  grid-row: span 2;
+}
+
+.collection:hover img {
+  filter: brightness(0.82);
+}
+
+.collection__text {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.125rem 1rem;
+  padding-top: 0.875rem;
+}
+
+.collection__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  font-variation-settings: "opsz" 14;
+}
+
+.collection:hover .collection__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.collection__count,
+.collection__description {
+  color: var(--ink-muted);
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  padding-bottom: var(--space-section);
+}
+
+.about__text > p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: var(--text-lead);
+}
+
+.about__subtitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.about__text .about__subtitle {
+  margin-top: 2.5rem;
+}
+
+.shortcuts {
+  margin-top: 0.75rem;
+}
+
+.shortcuts li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  padding-block: 0.375rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.875rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--field-line);
+  border-radius: 3px;
+  font: inherit;
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.credits {
+  columns: 2;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: 0.75rem;
+}
+
+.credits li {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.credits a {
+  text-decoration: none;
+}
+
+.credits a:hover {
+  text-decoration: underline;
+}
+
+.credits span {
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+}
+
+.site-footer {
+  background: var(--dark);
+  color: var(--on-dark);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--safelight-on-dark);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.site-footer .wordmark {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-variation-settings: "opsz" 40;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+.site-footer__nav a {
+  padding-block: 0.625rem;
+  text-decoration: none;
+}
+
+.site-footer__nav a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__note {
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--dark-raised);
+  color: var(--on-dark-muted);
+  font-size: var(--text-small);
+}
+
+.to-top {
+  position: fixed;
+  z-index: 9;
+  right: max(1rem, calc(var(--space-page) / 2));
+  bottom: 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 30%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--fast), visibility var(--fast), background-color var(--fast);
+}
+
+.to-top.is-visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.to-top:hover {
+  background: var(--safelight);
+}
+
+@media (max-width: 899px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .collections__list {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

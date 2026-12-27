@@ -1,0 +1,62 @@
+/* Design tokens: every colour, font, space and duration used by the site. */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../assets/fonts/bodoni-moda-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Photographic paper and ink, with a darkroom safelight red as the one accent. */
+  --paper: #f1f3f2;
+  --paper-raised: #ffffff;
+  --ink: #14181a;
+  --ink-muted: #586063;
+  --line: #d3d8d7;
+  --field-line: #7d8688;
+  --safelight: #b8321f;
+
+  /* The viewer is the darkroom. */
+  --dark: #0f1213;
+  --dark-raised: #22282a;
+  --on-dark: #eef1f0;
+  --on-dark-muted: #a7b0b2;
+  --safelight-on-dark: #ff7059;
+
+  --font-display: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+  --font-text: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --text-title: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+
+  --space-page: clamp(1rem, 4vw, 4rem);
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --gap: clamp(0.75rem, 1.6vw, 1.5rem);
+
+  --header-height: 4.5rem;
+  --toolbar-height: 3.5rem;
+  --search-row: 0rem; /* Extra header height while mobile search is open. */
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 160ms;
+  --slow: 600ms;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --header-height: 4rem;
+  }
+
+  :root:has(.is-search-open) {
+    --search-row: 3.5rem;
+  }
+}

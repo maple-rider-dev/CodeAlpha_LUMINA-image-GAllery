@@ -1,0 +1,293 @@
+.gallery {
+  scroll-margin-top: calc(var(--header-height) + var(--search-row));
+}
+
+/* Filter bar: stays under the header while browsing. */
+.toolbar {
+  position: sticky;
+  z-index: 10;
+  top: calc(var(--header-height) + var(--search-row));
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.filters {
+  position: relative;
+  display: flex;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Lets the row bleed to the screen edge and leaves room for focus rings. */
+  margin-inline: calc(var(--space-page) * -1);
+  padding-inline: var(--space-page);
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: var(--toolbar-height);
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 var(--safelight);
+  transition: color var(--fast), box-shadow var(--fast);
+}
+
+.filter:hover {
+  color: var(--ink);
+}
+
+.filter[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--safelight);
+}
+
+.filter:focus-visible {
+  outline-offset: -4px;
+}
+
+.filter__count {
+  font-size: var(--text-small);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.filter .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.filter--saved[aria-pressed="true"] .icon {
+  fill: var(--safelight);
+  color: var(--safelight);
+}
+
+@media (min-width: 900px) {
+  .filter--saved {
+    margin-left: auto;
+  }
+}
+
+.results {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 2.75rem;
+  margin-block: 0.75rem;
+}
+
+.results__status {
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Masonry grid: rows are placed by components/masonry.js. */
+.grid {
+  --columns: 4;
+  --caption-height: 84px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: 4px;
+  column-gap: var(--gap);
+}
+
+@media (max-width: 1199px) {
+  .grid { --columns: 3; }
+}
+
+@media (max-width: 759px) {
+  .grid { --columns: 2; }
+}
+
+@media (max-width: 419px) {
+  .grid { --columns: 1; }
+}
+
+.card {
+  min-width: 0;
+}
+
+.card__frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--placeholder, var(--line));
+}
+
+.card__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.card__open:focus-visible {
+  outline-offset: -5px;
+  outline-color: #fff;
+  box-shadow: inset 0 0 0 7px var(--safelight);
+}
+
+.card__open img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 400ms, transform var(--slow) var(--ease);
+}
+
+.is-loading .card__open img {
+  opacity: 0;
+}
+
+/* A slow pulse on the photo's own colour while it loads. */
+.is-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: loading 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes loading {
+  to { opacity: 0.16; }
+}
+
+.is-broken {
+  background: var(--line);
+}
+
+.is-broken .card__open {
+  cursor: default;
+}
+
+.is-broken .card__open img {
+  visibility: hidden;
+}
+
+.is-broken::after {
+  content: "Photo unavailable";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.card__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3.5rem 1rem 0.875rem;
+  background: linear-gradient(transparent, rgb(10 13 14 / 72%));
+  color: #fff;
+  font-size: var(--text-small);
+  text-align: left;
+  opacity: 0;
+  transition: opacity 240ms;
+  pointer-events: none;
+}
+
+.card__heart {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  transition: opacity var(--fast);
+}
+
+.card__caption {
+  padding-top: 0.625rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.card__caption p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__title {
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.card__credit {
+  color: var(--ink-muted);
+}
+
+/* With a mouse, controls wait for hover. On touch they are always there. */
+@media (hover: hover) {
+  .card__heart {
+    opacity: 0;
+  }
+
+  .card__frame:hover .card__heart,
+  .card__frame:focus-within .card__heart,
+  .card__heart[aria-pressed="true"] {
+    opacity: 1;
+  }
+
+  .card__frame:hover .card__open img {
+    transform: scale(1.05);
+  }
+
+  .card__frame:hover .card__overlay {
+    opacity: 1;
+  }
+}
+
+.card__open:focus-visible .card__overlay {
+  opacity: 1;
+}
+
+/* Cards rise as they enter the screen, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card__frame {
+      animation: enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0.35;
+    transform: translateY(1.5rem);
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.1;
+  font-variation-settings: "opsz" 28;
+  overflow-wrap: anywhere;
+}
+
+.empty p {
+  max-width: 34rem;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.empty .button {
+  margin-top: 0.5rem;
+}

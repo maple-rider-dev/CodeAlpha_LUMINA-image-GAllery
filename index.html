@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUMINA | Visual Gallery Experience</title>
+  <meta name="description" content="LUMINA is a photography gallery you can filter, search and save from, with a full-screen viewer.">
+  <meta name="theme-color" content="#f1f3f2">
+  <meta property="og:title" content="LUMINA | Visual Gallery Experience">
+  <meta property="og:description" content="A photography gallery you can filter, search and save from.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="src/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="src/assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="src/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/hero.css">
+  <link rel="stylesheet" href="src/styles/gallery.css">
+  <link rel="stylesheet" href="src/styles/sections.css">
+  <link rel="stylesheet" href="src/styles/lightbox.css">
+  <script src="src/js/file-protocol-notice.js" defer></script>
+  <script type="module" src="src/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+
+  <header class="site-header" data-header>
+    <div class="site-header__bar wrap">
+      <a class="wordmark" href="#home" aria-label="LUMINA, home">LUMINA</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Explore</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <form class="search" id="site-search" role="search" data-search>
+        <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#search"/></svg>
+        <label class="visually-hidden" for="search-input">Search photographs by title, photographer, category or tag</label>
+        <input id="search-input" type="search" placeholder="Search photos or photographers" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="search__clear" type="button" aria-label="Clear search" data-search-clear hidden>
+          <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#close"/></svg>
+        </button>
+      </form>
+
+      <div class="site-header__toggles">
+        <button class="icon-button" type="button" aria-label="Search" aria-expanded="false" aria-controls="site-search" data-search-toggle>
+          <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#search"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <svg class="icon icon--when-closed" aria-hidden="true"><use href="src/assets/icons/sprite.svg#menu"/></svg>
+          <svg class="icon icon--when-open" aria-hidden="true"><use href="src/assets/icons/sprite.svg#close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title">Every Image Tells a Story.</h1>
+
+      <div class="hero__body">
+        <div class="hero__intro">
+          <p class="hero__lead">Lionesses, sandstone, stairwells and one very blue wall. Wander through photographs from around the world and keep the ones that stay with you.</p>
+          <a class="button" href="#gallery">Explore gallery</a>
+          <dl class="hero__facts">
+            <div><dt>Photographs</dt><dd data-fact="photos">30</dd></div>
+            <div><dt>Photographers</dt><dd data-fact="photographers">30</dd></div>
+            <div><dt>Collections</dt><dd data-fact="collections">4</dd></div>
+          </dl>
+        </div>
+        <div class="hero__photos" data-hero-photos></div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="-1">
+      <div class="wrap">
+        <h2 class="section-title" id="gallery-title">The gallery</h2>
+      </div>
+
+      <div class="toolbar" data-toolbar>
+        <div class="toolbar__inner wrap">
+          <div class="filters" role="group" aria-label="Filter photographs" data-filters></div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="results">
+          <p class="results__status" role="status" data-status></p>
+          <button class="text-button" type="button" data-reset hidden>Reset</button>
+        </div>
+
+        <ul class="grid" aria-label="Photographs" data-grid></ul>
+
+        <div class="empty" data-empty hidden>
+          <h3 class="empty__title" data-empty-title></h3>
+          <p data-empty-text></p>
+          <button class="button" type="button" data-empty-action></button>
+        </div>
+
+        <noscript><p class="notice">This gallery needs JavaScript. Please turn it on and reload the page.</p></noscript>
+        <p class="notice" data-file-notice hidden>The gallery needs a local server. In the project folder run <code>npm start</code>, then open <code>http://localhost:5173</code>. The README lists other ways.</p>
+      </div>
+    </section>
+
+    <section class="collections wrap" id="collections" aria-labelledby="collections-title">
+      <div class="section-head">
+        <h2 class="section-title" id="collections-title">Collections</h2>
+        <p>Photographs that belong together, whatever their category.</p>
+      </div>
+      <ul class="collections__list" data-collections></ul>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <div class="about__text">
+        <h2 class="section-title" id="about-title">About LUMINA</h2>
+        <p>LUMINA is a small gallery built to give photographs room. The interface stays quiet, and every picture in the gallery keeps its original proportions.</p>
+        <p>It is written in plain HTML, CSS and JavaScript. Photos you save stay in this browser; there is no account and nothing is sent anywhere.</p>
+        <h3 class="about__subtitle">In the viewer</h3>
+        <ul class="shortcuts">
+          <li><span><kbd>←</kbd> <kbd>→</kbd></span> Previous and next photo</li>
+          <li><span><kbd>Esc</kbd></span> Close the viewer</li>
+          <li><span><kbd>/</kbd></span> Jump to search from the page</li>
+        </ul>
+      </div>
+      <div class="about__credits">
+        <h3 class="about__subtitle">Photographers</h3>
+        <ul class="credits" data-credits></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p class="wordmark" aria-hidden="true">LUMINA</p>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="#gallery">Explore</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+      <p class="site-footer__note">Photographs from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, credited to their photographers. Titles and collections are by LUMINA.</p>
+    </div>
+  </footer>
+
+  <a class="to-top icon-button" href="#home" aria-label="Back to top" data-to-top>
+    <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#arrow-up"/></svg>
+  </a>
+
+  <dialog class="lightbox" aria-labelledby="lightbox-title" data-lightbox>
+    <div class="lightbox__top">
+      <p class="lightbox__count" data-lb-count></p>
+      <div class="lightbox__actions">
+        <button class="icon-button heart" type="button" data-lb-favorite>
+          <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#heart"/></svg>
+        </button>
+        <button class="icon-button" type="button" aria-label="Close viewer" data-lb-close>
+          <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#close"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lightbox__stage" data-lb-stage>
+      <img class="lightbox__image" alt="" draggable="false" data-lb-image>
+      <p class="lightbox__error" data-lb-error hidden>This photograph could not be loaded.</p>
+    </div>
+
+    <button class="icon-button lightbox__arrow lightbox__arrow--prev" type="button" aria-label="Previous photo" data-lb-prev>
+      <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#arrow-left"/></svg>
+    </button>
+    <button class="icon-button lightbox__arrow lightbox__arrow--next" type="button" aria-label="Next photo" data-lb-next>
+      <svg class="icon" aria-hidden="true"><use href="src/assets/icons/sprite.svg#arrow-right"/></svg>
+    </button>
+
+    <div class="lightbox__caption">
+      <div>
+        <h2 class="lightbox__title" id="lightbox-title" data-lb-title></h2>
+        <p data-lb-credit></p>
+      </div>
+      <p class="lightbox__meta"><span data-lb-category></span> <a target="_blank" rel="noopener" data-lb-source>View on Unsplash</a></p>
+    </div>
+    <p class="visually-hidden" role="status" data-lb-live></p>
+  </dialog>
+</body>
+</html>

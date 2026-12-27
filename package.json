@@ -1,0 +1,13 @@
+{
+  "name": "lumina-image-gallery",
+  "version": "1.0.0",
+  "description": "LUMINA, a responsive photography gallery in HTML, CSS and vanilla JavaScript.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "images": "node scripts/fetch-images.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
